@@ -61,8 +61,13 @@
 - Fatia anterior na master: `c6d3852` (geração em lotes — implementação),
   seguida do roadmap/sincronização de docs e da correção de acabamento da
   própria fatia (parcial honesto + contagem no quiz) com seu commit de docs.
-- **Publicado no GitHub:** `EnzoMarquesBotelho/app-vale_resumo`. Release pública
-  `v0.1.1` (com `latest.yml`); versão atual do `package.json` = `0.1.1`.
+- **Publicado no GitHub:** `EnzoMarquesBotelho/app-vale_resumo`. Release
+  `v0.1.2` (tag enviada; o CI compila e cria a Release com `.exe` + `.blockmap`
+  + `latest.yml`); versão atual do `package.json` = `0.1.2`. A `v0.1.1` segue
+  como release anterior. A `v0.1.2` é a primeira com o nome/`appId` "Desenrola":
+  quem tiver a `v0.1.1` instalada (nome antigo) pode receber a nova como um app
+  separado, não como atualização, e os dados ficam em outra pasta de usuário. O
+  fluxo real de auto-update (baixar→reiniciar) continua sem verificação.
 - Ollama local do usuário tem `llama3.1:latest`, `qwen2.5`, `gemma2` (e também
   `moondream`/embeddings, que são inadequados para gerar JSON).
 

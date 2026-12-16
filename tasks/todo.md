@@ -26,7 +26,8 @@
 > Fatia 3/4 na master
 > (`e533d17` + docs `d2193f8`, 781 testes); Fatia 2/4 (`48afc38`/`fabd62b` +
 > docs, 673 testes); Fatia 1/4 em `d4df16b` + docs.
-> Publicado no GitHub (`app-vale_resumo`), release pública `v0.1.1`.
+> Publicado no GitHub (`app-vale_resumo`): release `v0.1.2` (tag enviada, o CI
+> cria a Release); `v0.1.1` é a anterior. `package.json` = `0.1.2`.
 
 > **Pasta de material real para testes manuais/de aceitação:**
 > `C:\Users\enzom\OneDrive\Desktop\Facul` — contém PDFs/arquivos reais de faculdade,

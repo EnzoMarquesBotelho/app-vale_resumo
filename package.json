@@ -1,6 +1,6 @@
 {
   "name": "desenrola",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Desenrola - estudo sem complicação. App de estudos desktop, offline, com IA local (Ollama).",
   "private": true,
   "author": "Enzo",
