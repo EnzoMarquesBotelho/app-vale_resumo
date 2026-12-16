@@ -10,7 +10,7 @@
   o que evita duas instâncias sobrescrevendo os mesmos arquivos de dados. Build,
   lint e **1076 testes** (67 arquivos; +17 sobre os 1059) passando, conferidos de
   verdade com `npm test` no worktree. Referência estável: commit de implementação
-  `77b5c8a` + o commit de docs da fatia. O hash do commit que atualiza este
+  `77b5c8a` + `b5badc6` + o commit de docs da fatia. O hash do commit que atualiza este
   cabeçalho não é citado aqui de propósito (autorreferência). Decisões e
   verificação manual em `roadmap-instancia-unica.md`.
 - **Auto-start entregue e na master:** interruptor "Abrir o Desenrola ao ligar o

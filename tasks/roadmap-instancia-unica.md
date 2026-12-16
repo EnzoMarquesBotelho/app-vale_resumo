@@ -1,6 +1,6 @@
 # Roadmap — Instância única do app
 
-Implementação: commit `77b5c8a` (branch `feat/instancia-unica`, base master `9d26fb0`).
+Implementação: commits `77b5c8a` + `b5badc6` (guarda de boot; 1075 testes em `77b5c8a`, 1076 em `b5badc6`) (branch `feat/instancia-unica`, base master `9d26fb0`).
 Resultado: **1076 testes** (1059 + 17, 67 arquivos); build e lint passaram.
 
 ## Motivo
