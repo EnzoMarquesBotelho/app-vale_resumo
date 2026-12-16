@@ -6,7 +6,11 @@
 > **MVP (Fases 1–3 abaixo): CONCLUÍDO e na master.** As fatias pós-MVP estão
 > resumidas na seção "Fases pós-MVP" ao final deste arquivo; cada fatia tem seu
 > próprio doc `roadmap-*.md` com as decisões confirmadas.
-> Instância única (abrir o app de novo traz a janela existente) entregue:
+> Correção do auto-start (interruptor não ligava; Electron 44.7.2 devolve
+> `args: []` em `launchItems`): implementação `cd49296` + commit de docs da
+> correção, **1099 testes** (67 arquivos), build/lint limpos. Verificação manual
+> no `.exe` instalado pendente (ver `roadmap-auto-start.md`).
+> Estado anterior: instância única (abrir o app de novo traz a janela existente):
 > implementação `77b5c8a` + `b5badc6` + commit de docs da fatia, **1076 testes** (67
 > arquivos), build/lint limpos.
 > Estado anterior: auto-start ("Abrir o Desenrola ao ligar o computador") já na master
@@ -371,6 +375,15 @@ configurar `npm run package` para gerar um executável.
   (1059 → 1076, 67 arquivos), build/lint limpos. **Verificação manual do
   usuário (NÃO coberta):** abrir duas vezes no app instalado e o relançamento
   após "Reiniciar" do auto-update. Ver `roadmap-instancia-unica.md`.
+
+- [x] **Correção do auto-start** — o interruptor não ligava porque o Electron
+  44.7.2 devolve `args: []` em `launchItems`; a entrada passa a ser confirmada
+  por nome, caminho e `enabled` e a gravação é desfeita se a releitura divergir.
+  Implementação `cd49296` (branch `fix/auto-start-launchitems`). Zero dep nova.
+  **1099 testes** (1076 → 1099, 67 arquivos), build/lint limpos. Provado no
+  Windows real só o ciclo gravar/ler/remover; **verificação manual do usuário
+  (NÃO coberta):** clique no `.exe` instalado, reinício/logon, Gerenciador de
+  Tarefas e desinstalador. Ver "Correção pós-entrega" em `roadmap-auto-start.md`.
 
 ## Roadmap restante (complementos — não iniciados)
 

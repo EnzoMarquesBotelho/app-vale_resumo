@@ -5,6 +5,17 @@
 
 ## Estado atual (branch master; Plano de estudo guiado COMPLETO — 4/4, fatia 4 já mergeada)
 
+- **Correção do auto-start:** o interruptor "Abrir o Desenrola ao ligar o
+  computador" não ligava porque o Electron 44.7.2 devolve `args: []` em cada
+  item de `launchItems` e o app exigia o argumento. Agora a entrada é confirmada
+  por nome, caminho e `enabled`. Build, lint e **1099 testes** (67 arquivos; +23
+  sobre os 1076) passando, conferidos com `npm test` no worktree. Referência
+  estável: commit de implementação `cd49296` + o commit de docs da correção (o
+  hash dele não é citado aqui de propósito, autorreferência). Provado no
+  Windows real só o ciclo gravar/ler/remover com entrada temporária; clique no
+  `.exe` instalado, reinício e Gerenciador de Tarefas seguem para verificação
+  manual. Detalhes em `roadmap-auto-start.md` ("Correção pós-entrega").
+
 - **Instância única entregue (na master após o merge fast-forward):** abrir o
   Desenrola de novo traz a janela já aberta para a frente em vez de abrir outra,
   o que evita duas instâncias sobrescrevendo os mesmos arquivos de dados. Build,
