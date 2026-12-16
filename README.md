@@ -172,6 +172,13 @@ A navegação fica na **barra lateral** à esquerda, com duas seções: **Biblio
 > **Tema:** use o seletor de tema (na barra lateral) para alternar entre **Claro**, **Escuro**
 > e **Automático** (acompanha o tema do Windows). Sua escolha fica salva.
 
+> **Abrir ao ligar o computador:** na barra lateral há o interruptor **"Abrir o Desenrola ao
+> ligar o computador"**, para quem costuma esquecer de abrir o app e perder lembretes e listas
+> do plano de estudo. Ele vem **desligado**: o app só passa a abrir sozinho se você ligar.
+> Quando abre assim, ele fica **minimizado na barra de tarefas**, sem tomar a tela. Você
+> desliga no mesmo interruptor quando quiser (ou em Configurações do Windows → Aplicativos →
+> Inicialização). Só funciona no app **instalado no Windows**; no modo de desenvolvimento o
+> interruptor aparece desativado.
 > **Atualizações:** o app **instalado** verifica sozinho se há uma versão mais nova ao abrir
 > (e você também pode checar pelo botão na barra lateral). Havendo atualização, ele baixa com
 > barra de progresso e oferece **Reiniciar para atualizar**. (A atualização automática só

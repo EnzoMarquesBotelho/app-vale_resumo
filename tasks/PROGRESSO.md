@@ -5,6 +5,10 @@
 
 ## Estado atual (branch master; Plano de estudo guiado COMPLETO — 4/4, fatia 4 já mergeada)
 
+- **Auto-start entregue (branch `feat/auto-start`, ainda não mergeada na
+  master):** interruptor "Abrir o Desenrola ao ligar o computador". Build, lint
+  e **1059 testes** (65 arquivos) passando. Referência estável: commit de
+  implementação `54a763c`. Detalhes em "Entregue".
 - **Entregue e na master:** **Agenda de revisão + Plano de estudo numa linha do
   tempo única** e fluxo de criação da prova unificado (nome automático,
   ENEM/ENADE, datas passadas bloqueadas). Build, lint e **1015 testes**
@@ -293,6 +297,23 @@
 - Infra: `.gitignore` e **ESLint** ignoram `.worktrees` e `**/out` (evita erros
   fantasmas de lint quando há worktree).
 
+- **Abrir o Desenrola ao ligar o computador (auto-start)** — interruptor no
+  rodapé da barra lateral (`role="switch"`), **desligado por padrão**, nunca
+  ligado sozinho. Só no app empacotado no Windows; em dev/outros sistemas fica
+  visível e desativado, sem tocar no sistema. `app.setLoginItemSettings` com
+  `--iniciado-pelo-sistema`: nesse caso a janela abre minimizada, sem roubar o
+  foco. Preferência em `configuracoes/inicializacao.json` (escrita atômica,
+  leitura tolerante); o Windows é a fonte para exibir (desativar no Gerenciador
+  de Tarefas é respeitado e nunca reativado; entrada ausente/caminho diferente é
+  regravada no boot). Lógica pura em `src/shared/inicializacao.ts`; serviços
+  `inicializacao*.ts` no main; 2 canais IPC; include NSIS
+  (`resources/installer.nsh`) remove a entrada ao desinstalar. Zero dep nova.
+  Commit de implementação `54a763c` (branch `feat/auto-start`). **1059 testes**
+  (1015 + 44, 65 arquivos); build, lint e `npm run package` passaram.
+  **Verificação manual do usuário (NÃO coberta):** comportamento real no
+  login do Windows, Gerenciador de Tarefas e desinstalador (exigem instalar o
+  `.exe`), e a UI (sem testes de componente).
+
 ## Pendência operacional
 
 - As pastas `c:\Dev\.worktrees\agenda`, `correcaoia`, `update`, `geracao-lotes` e
@@ -350,9 +371,8 @@ escolhida** (comportamento atual, nenhuma mudança de código necessária).
     implementação `920e779`). Reusou `gerarExercicios` (caminho curto, 8
     exercícios); em vez de `SessaoRevisao`, o bloco aditivo `Prova.checkpoints?`
     (irmão de `plano`/`diagnostico`). **O Plano de estudo guiado está COMPLETO
-    (4/4).** Ficou para depois (detalhe no roadmap da fatia): "iniciar com o
-    computador" (item de UX abaixo, que destravaria o modo automático sem abrir
-    o app à mão), cancelar geração, exportar a lista, UI de reordenar a
+    (4/4).** Ficou para depois (detalhe no roadmap da fatia): cancelar geração
+    ("iniciar com o computador" foi entregue depois, ver "Entregue"), exportar a lista, UI de reordenar a
     cronologia (fatia 2).
   - [x] **Unificação Agenda + Plano (linha do tempo única) + fluxo de criação
     da prova** — ENTREGUE e mergeada na master (impl. `9664187` + docs
@@ -393,11 +413,6 @@ escolhida** (comportamento atual, nenhuma mudança de código necessária).
   da janela = "Desenrola". Teste do nome atualizado; 514 testes OK. Nota: o
   `appId` mudou — como ainda não há base instalada em produção, foi o momento
   certo (muda o userData e o casamento do auto-update).
-- **Iniciar junto com o computador (auto-start no boot)** — ideia registrada
-  (2026-10-28), não iniciada. Botão nas configurações para ligar/desligar se o
-  app abre sozinho ao ligar o PC, para o aluno que esquece de abrir (casa com os
-  lembretes/checkpoints do plano guiado). Pequeno no Electron
-  (`app.setLoginItemSettings`), só Windows por ora; preferência persistida.
 
 ### Plataformas (porte)
 - **Porte para Linux e macOS** (desktop — a stack Electron já favorece; revisar

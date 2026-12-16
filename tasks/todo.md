@@ -6,7 +6,10 @@
 > **MVP (Fases 1–3 abaixo): CONCLUÍDO e na master.** As fatias pós-MVP estão
 > resumidas na seção "Fases pós-MVP" ao final deste arquivo; cada fatia tem seu
 > próprio doc `roadmap-*.md` com as decisões confirmadas.
-> Estado atual: linha do tempo única (Agenda de revisão + Plano) e fluxo de
+> Auto-start ("Abrir o Desenrola ao ligar o computador") entregue na branch
+> `feat/auto-start` (implementação `54a763c`, ainda não mergeada): **1059
+> testes** (65 arquivos), build/lint limpos.
+> Estado anterior na master: linha do tempo única (Agenda de revisão + Plano) e fluxo de
 > criação da prova **já na master** (commit de implementação `9664187` + docs
 > `db10c75`, mergeada por fast-forward sobre `133c99e`), **1015 testes**
 > (61 arquivos), build/lint limpos.
@@ -343,6 +346,19 @@ configurar `npm run package` para gerar um executável.
   novo. **1015 testes** (945 → 1015, 61 arquivos). Verificação manual do
   usuário: fluxo de criação, data bloqueada, linha do tempo, fusão 7/3, temas e
   teclado (sem testes de componente).
+- [x] **Abrir o Desenrola ao ligar o computador (auto-start)** — interruptor no
+  rodapé da barra lateral, **desligado por padrão**; só no app empacotado no
+  Windows (em dev/outros sistemas aparece desativado). Usa
+  `app.setLoginItemSettings`; abre minimizado quando o sistema inicia o app;
+  preferência em `configuracoes/inicializacao.json` (escrita atômica, leitura
+  tolerante); reconcilia com o Windows (desativar no Gerenciador de Tarefas é
+  respeitado). Include NSIS apaga a entrada na desinstalação. Implementação
+  `54a763c` (branch `feat/auto-start`). Zero dep nova; 2 canais IPC.
+  **1059 testes** (1015 → 1059, 65 arquivos), build/lint limpos, `npm run
+  package` compila. **Verificação manual do usuário (NÃO coberta):** comportamento
+  real no boot/login do Windows, Gerenciador de Tarefas e o desinstalador (exigem
+  instalar o `.exe`), e a UI (sem testes de componente).
+
 ## Roadmap restante (complementos — não iniciados)
 
 ### Funcionalidades de estudo
@@ -388,12 +404,6 @@ configurar `npm run package` para gerar um executável.
 - [ ] **Rename completo para "Desenrola"** (pequeno): trocar
   `productName`/`appId`/`shortcutName` (electron-builder.yml) e
   `name`/`description` (package.json), hoje ainda "App de Estudos com IA Local".
-- [ ] **Iniciar junto com o computador (auto-start no boot)** — botão nas
-  configurações para o usuário ligar/desligar se o app abre sozinho ao ligar o
-  PC. Pensado para o aluno que esquece de abrir o app (casa com os lembretes/
-  checkpoints do plano guiado — de nada adianta a agenda lembrar se o app nunca
-  abre). Técnico e pequeno no Electron (`app.setLoginItemSettings`), só Windows
-  por ora; preferência persistida. Não iniciado.
 
 ### Plataformas (porte)
 - [ ] **Porte para Linux e macOS** (desktop — a stack Electron já favorece;
