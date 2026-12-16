@@ -8,7 +8,7 @@
 - **Instância única entregue (na master após o merge fast-forward):** abrir o
   Desenrola de novo traz a janela já aberta para a frente em vez de abrir outra,
   o que evita duas instâncias sobrescrevendo os mesmos arquivos de dados. Build,
-  lint e **1075 testes** (67 arquivos; +16 sobre os 1059) passando, conferidos de
+  lint e **1076 testes** (67 arquivos; +17 sobre os 1059) passando, conferidos de
   verdade com `npm test` no worktree. Referência estável: commit de implementação
   `77b5c8a` + o commit de docs da fatia. O hash do commit que atualiza este
   cabeçalho não é citado aqui de propósito (autorreferência). Decisões e

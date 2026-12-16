@@ -7,7 +7,7 @@
 > resumidas na seção "Fases pós-MVP" ao final deste arquivo; cada fatia tem seu
 > próprio doc `roadmap-*.md` com as decisões confirmadas.
 > Instância única (abrir o app de novo traz a janela existente) entregue:
-> implementação `77b5c8a` + commit de docs da fatia, **1075 testes** (67
+> implementação `77b5c8a` + commit de docs da fatia, **1076 testes** (67
 > arquivos), build/lint limpos.
 > Estado anterior: auto-start ("Abrir o Desenrola ao ligar o computador") já na master
 > (implementação `54a763c` + docs `e79f5ad`, mergeado por fast-forward sobre
@@ -367,8 +367,8 @@ configurar `npm run package` para gerar um executável.
   a segunda instância encerra em silêncio antes de ler qualquer dado. Trava só
   no app empacotado; início silencioso do login (`--iniciado-pelo-sistema`) não
   rouba o foco da primeira. Implementação `77b5c8a` (branch
-  `feat/instancia-unica`). Zero dep nova, nenhum canal IPC. **1075 testes**
-  (1059 → 1075, 67 arquivos), build/lint limpos. **Verificação manual do
+  `feat/instancia-unica`). Zero dep nova, nenhum canal IPC. **1076 testes**
+  (1059 → 1076, 67 arquivos), build/lint limpos. **Verificação manual do
   usuário (NÃO coberta):** abrir duas vezes no app instalado e o relançamento
   após "Reiniciar" do auto-update. Ver `roadmap-instancia-unica.md`.
 

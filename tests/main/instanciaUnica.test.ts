@@ -31,11 +31,12 @@ function janelaFalsa(o: { min?: boolean; vis?: boolean; destroyed?: boolean } = 
   };
 }
 
-function registrar(janela: ReturnType<typeof janelaFalsa> | null) {
+function registrar(janela: ReturnType<typeof janelaFalsa> | null, boot = true) {
   const criarJanela = vi.fn();
   const ok = iniciarInstanciaUnica({
     obterJanela: () => janela as never,
     criarJanela,
+    bootConcluido: () => boot,
   });
   const handler = on.mock.calls[0]?.[1] as
     | ((e: unknown, argv: string[]) => void)
@@ -109,6 +110,11 @@ describe("iniciarInstanciaUnica", () => {
     expect(r.criarJanela).toHaveBeenCalledOnce();
   });
 
+  it("boot em andamento: nao cria janela", () => {
+    const r = registrar(null, false);
+    r.handler?.({}, []);
+    expect(r.criarJanela).not.toHaveBeenCalled();
+  });
   it("argv com a flag do sistema: não faz nada", () => {
     const j = janelaFalsa({ min: true });
     const r = registrar(j);

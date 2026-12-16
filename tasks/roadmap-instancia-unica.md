@@ -1,7 +1,7 @@
 # Roadmap — Instância única do app
 
 Implementação: commit `77b5c8a` (branch `feat/instancia-unica`, base master `9d26fb0`).
-Resultado: **1075 testes** (1059 + 16, 67 arquivos); build e lint passaram.
+Resultado: **1076 testes** (1059 + 17, 67 arquivos); build e lint passaram.
 
 ## Motivo
 O app grava JSON atômico em `userData`. Duas instâncias leem e gravam os mesmos
@@ -12,7 +12,7 @@ a chance: o app abre minimizado no login e um clique no atalho abria outra cópi
 1. **Segunda instância encerra em silêncio**, sem diálogo e sem tocar em disco.
    A primeira reage ao evento `second-instance`: minimizada → `restore()` +
    `focus()`; oculta → `show()` + `focus()`; visível → `focus()`; sem janela ou
-   destruída → cria a janela de novo.
+   destruída (após o boot) → cria a janela de novo.
 2. **`--iniciado-pelo-sistema`:** o handler usa o `argv` da segunda instância.
    Com a flag (início silencioso redundante) não faz nada. Clique manual não tem
    a flag e traz a janela, mesmo que a primeira tenha iniciado minimizada.
@@ -38,7 +38,8 @@ visível/destruída/nula e argv com a flag.
   estiver encerrando quando o novo pedir a trava, o novo sai e o usuário reabre
   pelo atalho. Não verificável sem duas versões instaláveis.
 - Segunda instância que chega antes de a janela da primeira existir (poucos
-  segundos de boot): nada acontece, a janela aparece sozinha.
+  segundos de boot): o handler ignora (`bootConcluido` ainda falso), para nao
+  duplicar a janela; a janela da primeira aparece sozinha.
 - Foco pode apenas piscar na barra de tarefas (regras do Windows).
 - Perfis/sessões distintas do Windows e pastas `userData` diferentes.
 

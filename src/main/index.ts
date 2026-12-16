@@ -8,6 +8,7 @@ import { iniciarInstanciaUnica } from "./services/instanciaUnica.js";
 const isDev = !app.isPackaged;
 
 let mainWindow: BrowserWindow | null = null;
+let bootConcluido = false;
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -55,7 +56,11 @@ function createWindow(): void {
 // Instância única: a segunda instância encerra aqui, antes de qualquer serviço,
 // IPC ou janela (a trava só é pedida no app empacotado).
 if (
-  iniciarInstanciaUnica({ obterJanela: () => mainWindow, criarJanela: createWindow })
+  iniciarInstanciaUnica({
+    obterJanela: () => mainWindow,
+    criarJanela: createWindow,
+    bootConcluido: () => bootConcluido,
+  })
 ) {
   app.whenReady().then(async () => {
     // Migra documentos legados para o modelo de cadernos ANTES de registrar os
@@ -64,6 +69,7 @@ if (
     await migrarCadernos();
     registerIpcHandlers();
     createWindow();
+    bootConcluido = true;
 
     // Checagem silenciosa do boot (FR1/FR7). Import preguiçoso (coerente com o
     // wiring do updater em ipc/index.ts); no-op em dev e silencioso em erro de

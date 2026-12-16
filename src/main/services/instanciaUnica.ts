@@ -4,6 +4,8 @@ import { decidirAcaoSegundaInstancia } from "@shared/instanciaUnica";
 export interface DepsInstanciaUnica {
   obterJanela: () => BrowserWindow | null;
   criarJanela: () => void;
+  /** `false` enquanto o boot (IPC + primeira janela) nao terminou. */
+  bootConcluido: () => boolean;
 }
 
 /**
@@ -18,6 +20,8 @@ export function iniciarInstanciaUnica(deps: DepsInstanciaUnica): boolean {
     return false;
   }
   app.on("second-instance", (_evento, argv) => {
+    // Boot em andamento: a janela aparece sozinha; criar aqui duplicaria a janela.
+    if (!deps.bootConcluido()) return;
     const janela = deps.obterJanela();
     const destruida = janela ? janela.isDestroyed() : false;
     const viva = janela !== null && !destruida;
