@@ -136,6 +136,7 @@ import type {
   ResultadoExportacao,
 } from "@shared/export/types";
 import type { UpdaterStatus } from "@shared/updater";
+import type { EstadoInicializacao } from "@shared/inicializacao";
 
 /**
  * Converte erros conhecidos da importação em mensagens amigáveis ao usuário.
@@ -1242,6 +1243,21 @@ export function registerIpcHandlers(): void {
     },
   );
 
+  // Opção "abrir ao ligar o computador". Import preguiçoso, como o updater.
+  ipcMain.handle(
+    IPC_CHANNELS.inicializacao.obter,
+    async (): Promise<EstadoInicializacao> => {
+      const svc = await import("../services/inicializacao.js");
+      return svc.obterEstado();
+    },
+  );
+  ipcMain.handle(
+    IPC_CHANNELS.inicializacao.definir,
+    async (_event, ativo: unknown): Promise<EstadoInicializacao> => {
+      const svc = await import("../services/inicializacao.js");
+      return svc.definirAtivo(ativo);
+    },
+  );
   ipcMain.handle(
     IPC_CHANNELS.tema.obter,
     async (): Promise<EstadoTema> => {

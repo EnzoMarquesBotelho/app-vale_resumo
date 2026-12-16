@@ -119,6 +119,9 @@ const api: AppApi = {
     return () =>
       ipcRenderer.removeListener(IPC_CHANNELS.atualizacao.status, handler);
   },
+  obterInicializacao: () => ipcRenderer.invoke(IPC_CHANNELS.inicializacao.obter),
+  definirInicializacao: (ativo) =>
+    ipcRenderer.invoke(IPC_CHANNELS.inicializacao.definir, ativo),
   aoProgressoGeracao: (ouvinte) => {
     // Espelha exatamente `aoAtualizarStatus`: mesma referência de handler para
     // o removeListener casar no cancelador.

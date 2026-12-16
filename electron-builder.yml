@@ -34,6 +34,8 @@ nsis:
   createDesktopShortcut: true
   createStartMenuShortcut: true
   shortcutName: Desenrola
+  # Remove a entrada de inicialização do Windows ao desinstalar.
+  include: resources/installer.nsh
 
 # Evita tentar baixar/assinar binários online durante o empacotamento local.
 # O app é 100% offline; não há assinatura de código configurada.

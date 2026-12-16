@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { app, BrowserWindow } from "electron";
 import { registerIpcHandlers } from "./ipc/index.js";
+import { ehInicioPeloSistema } from "@shared/inicializacao";
 import { migrarCadernos } from "./services/storage.js";
 
 const isDev = !app.isPackaged;
@@ -25,7 +26,14 @@ function createWindow(): void {
   });
 
   window.on("ready-to-show", () => {
-    window.show();
+    if (ehInicioPeloSistema(process.argv)) {
+      // Aberto pelo Windows no login: minimizado na barra de tarefas, sem
+      // roubar o foco do aluno.
+      window.showInactive();
+      window.minimize();
+    } else {
+      window.show();
+    }
   });
 
   const devServerUrl = process.env["ELECTRON_RENDERER_URL"];
@@ -48,6 +56,11 @@ app.whenReady().then(async () => {
   // wiring do updater em ipc/index.ts); no-op em dev e silencioso em erro de
   // rede. Best-effort: não bloqueia a abertura da janela.
   void import("./services/updater.js").then((svc) => svc.verificarNoBoot());
+  // Repara a entrada de inicialização do Windows se a escolha for "ligada".
+  // Nunca lança nem bloqueia a abertura da janela.
+  void import("./services/inicializacao.js")
+    .then((svc) => svc.reconciliarNoBoot())
+    .catch((erro) => console.warn("inicializacao: falha no boot:", erro));
 
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) {

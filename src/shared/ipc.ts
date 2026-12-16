@@ -40,6 +40,7 @@ import type { VisaoCheckpoints } from "./checkpoints";
 import type { ProgressoGeracao } from "./geracaoLotes";
 import type { EstadoTema, ThemePreference } from "./theme";
 import type { UpdaterStatus } from "./updater";
+import type { EstadoInicializacao } from "./inicializacao";
 
 /** Nomes dos canais de IPC. */
 export const IPC_CHANNELS = {
@@ -149,6 +150,13 @@ export const IPC_CHANNELS = {
     reiniciar: "atualizacao:reiniciar",
     /** Main empurra o UpdaterStatus ao renderer (push). */
     status: "atualizacao:status",
+  },
+  /** Grupo ANINHADO da opção "abrir ao ligar o computador" (precedente: `tema`). */
+  inicializacao: {
+    /** Renderer pede o estado atual da opção. */
+    obter: "inicializacao:obter",
+    /** Renderer liga/desliga a opção e recebe o novo estado. */
+    definir: "inicializacao:definir",
   },
   /**
    * Grupo ANINHADO do progresso de geração em lotes (mesmo precedente seguro
@@ -481,4 +489,14 @@ export interface AppApi {
    * `aoAtualizarStatus`. O renderer filtra por `artefato` no ouvinte.
    */
   aoProgressoGeracao: (ouvinte: (p: ProgressoGeracao) => void) => () => void;
+  /**
+   * Estado da opção "abrir o app ao ligar o computador". Nunca rejeita:
+   * indisponível (dev/fora do Windows) vira `disponivel: false`.
+   */
+  obterInicializacao: () => Promise<EstadoInicializacao>;
+  /**
+   * Liga ou desliga a opção e resolve com o estado real resultante. Nunca
+   * rejeita: falha vira `erro` no estado.
+   */
+  definirInicializacao: (ativo: boolean) => Promise<EstadoInicializacao>;
 }

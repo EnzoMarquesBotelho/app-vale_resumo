@@ -1,4 +1,5 @@
 import type { ThemePreference } from "@shared/theme";
+import { IniciarComSistema } from "./IniciarComSistema";
 import { SeletorTema } from "./SeletorTema";
 import { StatusAtualizacao } from "./StatusAtualizacao";
 
@@ -57,6 +58,7 @@ export function Sidebar({
 
       <div className="sidebar-rodape">
         <StatusAtualizacao />
+        <IniciarComSistema />
         <SeletorTema preferencia={preferenciaTema} onDefinir={onDefinirTema} />
       </div>
     </nav>
