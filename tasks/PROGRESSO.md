@@ -5,6 +5,14 @@
 
 ## Estado atual (branch master; Plano de estudo guiado COMPLETO — 4/4, fatia 4 já mergeada)
 
+- **Instância única entregue (na master após o merge fast-forward):** abrir o
+  Desenrola de novo traz a janela já aberta para a frente em vez de abrir outra,
+  o que evita duas instâncias sobrescrevendo os mesmos arquivos de dados. Build,
+  lint e **1075 testes** (67 arquivos; +16 sobre os 1059) passando, conferidos de
+  verdade com `npm test` no worktree. Referência estável: commit de implementação
+  `77b5c8a` + o commit de docs da fatia. O hash do commit que atualiza este
+  cabeçalho não é citado aqui de propósito (autorreferência). Decisões e
+  verificação manual em `roadmap-instancia-unica.md`.
 - **Auto-start entregue e na master:** interruptor "Abrir o Desenrola ao ligar o
   computador". Build, lint e **1059 testes** (65 arquivos) passando, conferidos
   de verdade na master após o merge fast-forward (a master estava em `01fa440`

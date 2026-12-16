@@ -6,7 +6,10 @@
 > **MVP (Fases 1–3 abaixo): CONCLUÍDO e na master.** As fatias pós-MVP estão
 > resumidas na seção "Fases pós-MVP" ao final deste arquivo; cada fatia tem seu
 > próprio doc `roadmap-*.md` com as decisões confirmadas.
-> Auto-start ("Abrir o Desenrola ao ligar o computador") já na master
+> Instância única (abrir o app de novo traz a janela existente) entregue:
+> implementação `77b5c8a` + commit de docs da fatia, **1075 testes** (67
+> arquivos), build/lint limpos.
+> Estado anterior: auto-start ("Abrir o Desenrola ao ligar o computador") já na master
 > (implementação `54a763c` + docs `e79f5ad`, mergeado por fast-forward sobre
 > `01fa440`): **1059 testes** (65 arquivos), build/lint limpos.
 > Estado anterior na master: linha do tempo única (Agenda de revisão + Plano) e fluxo de
@@ -358,6 +361,16 @@ configurar `npm run package` para gerar um executável.
   package` compila. **Verificação manual do usuário (NÃO coberta):** comportamento
   real no boot/login do Windows, Gerenciador de Tarefas e o desinstalador (exigem
   instalar o `.exe`), e a UI (sem testes de componente).
+
+- [x] **Instância única** — abrir o app de novo (atalho, duplo clique) traz a
+  janela existente (restaura se minimizada, mostra se oculta, foca se atrás);
+  a segunda instância encerra em silêncio antes de ler qualquer dado. Trava só
+  no app empacotado; início silencioso do login (`--iniciado-pelo-sistema`) não
+  rouba o foco da primeira. Implementação `77b5c8a` (branch
+  `feat/instancia-unica`). Zero dep nova, nenhum canal IPC. **1075 testes**
+  (1059 → 1075, 67 arquivos), build/lint limpos. **Verificação manual do
+  usuário (NÃO coberta):** abrir duas vezes no app instalado e o relançamento
+  após "Reiniciar" do auto-update. Ver `roadmap-instancia-unica.md`.
 
 ## Roadmap restante (complementos — não iniciados)
 

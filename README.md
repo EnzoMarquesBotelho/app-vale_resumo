@@ -179,6 +179,9 @@ A navegação fica na **barra lateral** à esquerda, com duas seções: **Biblio
 > desliga no mesmo interruptor quando quiser (ou em Configurações do Windows → Aplicativos →
 > Inicialização). Só funciona no app **instalado no Windows**; no modo de desenvolvimento o
 > interruptor aparece desativado.
+> **Uma janela só:** se você abrir o Desenrola de novo (pelo atalho, por exemplo) enquanto ele
+> já está aberto, ele não abre outra janela: traz a que já existe para a frente, mesmo que
+> esteja minimizada. Isso evita que duas cópias mexam nos mesmos dados. Vale no app **instalado**.
 > **Atualizações:** o app **instalado** verifica sozinho se há uma versão mais nova ao abrir
 > (e você também pode checar pelo botão na barra lateral). Havendo atualização, ele baixa com
 > barra de progresso e oferece **Reiniciar para atualizar**. (A atualização automática só
