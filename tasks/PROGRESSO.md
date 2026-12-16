@@ -5,10 +5,13 @@
 
 ## Estado atual (branch master; Plano de estudo guiado COMPLETO — 4/4, fatia 4 já mergeada)
 
-- **Auto-start entregue (branch `feat/auto-start`, ainda não mergeada na
-  master):** interruptor "Abrir o Desenrola ao ligar o computador". Build, lint
-  e **1059 testes** (65 arquivos) passando. Referência estável: commit de
-  implementação `54a763c`. Detalhes em "Entregue".
+- **Auto-start entregue e na master:** interruptor "Abrir o Desenrola ao ligar o
+  computador". Build, lint e **1059 testes** (65 arquivos) passando, conferidos
+  de verdade na master após o merge fast-forward (a master estava em `01fa440`
+  antes do merge). Referência estável: commit de implementação `54a763c` + o
+  commit de docs da fatia (`e79f5ad`). O hash do commit que atualiza este
+  cabeçalho não é citado aqui de propósito (autorreferência). Detalhes em
+  "Entregue" e em `roadmap-auto-start.md`.
 - **Entregue e na master:** **Agenda de revisão + Plano de estudo numa linha do
   tempo única** e fluxo de criação da prova unificado (nome automático,
   ENEM/ENADE, datas passadas bloqueadas). Build, lint e **1015 testes**
@@ -316,8 +319,8 @@
 
 ## Pendência operacional
 
-- As pastas `c:\Dev\.worktrees\agenda`, `correcaoia`, `update`, `geracao-lotes` e
-  `plano-f2-questionario`
+- As pastas `c:\Dev\.worktrees\agenda`, `correcaoia`, `update`, `geracao-lotes`,
+  `plano-f2-questionario` e `auto-start`
   ficaram **órfãs e travadas** por um processo do sistema (provável OneDrive/indexador)
   e não puderam ser apagadas. São inócuas (ignoradas por git e ESLint; git já
   não as rastreia como worktree). Apagar manualmente quando o lock soltar

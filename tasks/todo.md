@@ -6,9 +6,9 @@
 > **MVP (Fases 1–3 abaixo): CONCLUÍDO e na master.** As fatias pós-MVP estão
 > resumidas na seção "Fases pós-MVP" ao final deste arquivo; cada fatia tem seu
 > próprio doc `roadmap-*.md` com as decisões confirmadas.
-> Auto-start ("Abrir o Desenrola ao ligar o computador") entregue na branch
-> `feat/auto-start` (implementação `54a763c`, ainda não mergeada): **1059
-> testes** (65 arquivos), build/lint limpos.
+> Auto-start ("Abrir o Desenrola ao ligar o computador") já na master
+> (implementação `54a763c` + docs `e79f5ad`, mergeado por fast-forward sobre
+> `01fa440`): **1059 testes** (65 arquivos), build/lint limpos.
 > Estado anterior na master: linha do tempo única (Agenda de revisão + Plano) e fluxo de
 > criação da prova **já na master** (commit de implementação `9664187` + docs
 > `db10c75`, mergeada por fast-forward sobre `133c99e`), **1015 testes**
@@ -333,8 +333,8 @@ configurar `npm run package` para gerar um executável.
 
 - [x] **Unificação Agenda de revisão + Plano de estudo (linha do tempo única) e
   fluxo de criação da prova** — `design-unificacao-agenda-plano.md` /
-  `roadmap-unificacao-agenda-plano.md` (branch `feat/unifica-agenda-plano`,
-  implementação `9664187`, ainda não mergeada). Prova com plano (não
+  `roadmap-unificacao-agenda-plano.md` (implementação `9664187`, já na
+  master). Prova com plano (não
   passada) mostra estudo + revisão + checkpoint por data (revisão no mesmo dia
   do checkpoint aparece junto); prova sem plano mantém a Agenda de revisão
   idêntica. Novo campo **Tipo de prova** (1ª/2ª/final/ENEM/ENADE, `Prova.tipo?`
