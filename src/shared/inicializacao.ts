@@ -27,7 +27,9 @@ export interface EstadoInicializacao {
 export interface ItemInicializacao {
   name: string;
   path: string;
-  args: string[];
+  /** Ignorado de propósito: o Electron devolve `[]` mesmo com o argumento gravado. */
+  args?: readonly string[];
+  scope?: "user" | "machine";
   enabled: boolean;
 }
 
@@ -90,8 +92,22 @@ export function ehInicioPeloSistema(argv: readonly string[]): boolean {
 }
 
 /** Compara caminhos de executável do Windows sem diferenciar maiúsculas. */
-function mesmoCaminho(a: string, b: string): boolean {
-  return a.replace(/\//g, "\\").toLowerCase() === b.replace(/\//g, "\\").toLowerCase();
+export function normalizarCaminho(caminho: string): string {
+  let c = caminho.trim();
+  if (c.length >= 2 && c.startsWith('"') && c.endsWith('"')) c = c.slice(1, -1);
+  c = c.replace(/\//g, "\\");
+  c = c.startsWith("\\\\")
+    ? "\\\\" + c.slice(2).replace(/\\{2,}/g, "\\")
+    : c.replace(/\\{2,}/g, "\\");
+  if (c.endsWith("\\")) c = c.slice(0, -1);
+  return c.toLowerCase();
+}
+
+function mesmoCaminho(a: unknown, b: unknown): boolean {
+  if (typeof a !== "string" || typeof b !== "string" || !a.trim() || !b.trim()) {
+    return false;
+  }
+  return normalizarCaminho(a) === normalizarCaminho(b);
 }
 
 /**
@@ -102,14 +118,18 @@ export function montarSnapshot(
   itens: readonly ItemInicializacao[],
   execPath: string,
 ): SnapshotInicializacao {
-  const item = itens.find((i) => i.name === NOME_ENTRADA);
+  const nome = NOME_ENTRADA.toLowerCase();
+  const doApp = (Array.isArray(itens) ? itens : []).filter(
+    (i) => i && typeof i.name === "string" && i.name.toLowerCase() === nome,
+  );
+  // O app só escreve em HKCU: itens de máquina nunca valem.
+  const item = doApp.find((i) => i.scope === "user") ?? doApp.find((i) => i.scope !== "machine");
   if (!item) return { existe: false, caminhoConfere: false, habilitado: false };
-  const args = item.args ?? [];
-  const caminhoConfere =
-    mesmoCaminho(item.path, execPath) &&
-    args.length === 1 &&
-    args[0] === ARG_INICIO_SISTEMA;
-  return { existe: true, caminhoConfere, habilitado: item.enabled };
+  return {
+    existe: true,
+    caminhoConfere: mesmoCaminho(item.path, execPath),
+    habilitado: item.enabled === true,
+  };
 }
 
 /**

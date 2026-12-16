@@ -27,7 +27,7 @@ function motivoAtual(): MotivoIndisponivel {
 
 /** Lê o que o sistema tem registrado (pode lançar). */
 function lerSnapshot(): SnapshotInicializacao {
-  const { launchItems } = app.getLoginItemSettings();
+  const { launchItems } = app.getLoginItemSettings({ path: process.execPath });
   return montarSnapshot(launchItems ?? [], process.execPath);
 }
 
@@ -38,6 +38,7 @@ function gravarNoSistema(ativo: boolean): void {
     name: NOME_ENTRADA,
     path: process.execPath,
     args: [ARG_INICIO_SISTEMA],
+    ...(ativo ? { enabled: true } : {}),
   });
 }
 
@@ -71,6 +72,28 @@ export async function obterEstado(): Promise<EstadoInicializacao> {
   }
 }
 
+/** Efetivo no sistema (nome + caminho + habilitado); `null` se a leitura lançar. */
+function lerEfetivo(): boolean | null {
+  try {
+    const s = lerSnapshot();
+    return s.existe && s.caminhoConfere && s.habilitado;
+  } catch (erro) {
+    console.warn("inicializacao: falha ao reler o estado do sistema:", erro);
+    return null;
+  }
+}
+
+/** Salva a preferência = estado observado e monta o estado devolvido ao renderer. */
+async function aplicarResultado(
+  efetivo: boolean,
+  comErro: boolean,
+): Promise<EstadoInicializacao> {
+  await salvarTolerante(efetivo);
+  const estado: EstadoInicializacao = { disponivel: true, motivo: null, ativo: efetivo };
+  if (comErro) estado.erro = MENSAGEM_ERRO_INICIALIZACAO;
+  return estado;
+}
+
 /** Liga ou desliga. Sempre resolve com o estado; falha vira `erro`. */
 export async function definirAtivo(ativo: unknown): Promise<EstadoInicializacao> {
   if (typeof ativo !== "boolean") {
@@ -79,39 +102,35 @@ export async function definirAtivo(ativo: unknown): Promise<EstadoInicializacao>
   }
   const motivo = motivoAtual();
   if (motivo !== null) return indisponivel(motivo);
+  let gravou = true;
   try {
     gravarNoSistema(ativo);
-    const snapshot = lerSnapshot();
-    const efetivo = snapshot.existe && snapshot.caminhoConfere && snapshot.habilitado;
-    if (efetivo !== ativo) {
-      console.warn("inicializacao: a releitura do sistema não bate com o pedido");
-      return {
-        disponivel: true,
-        motivo: null,
-        ativo: efetivo,
-        erro: MENSAGEM_ERRO_INICIALIZACAO,
-      };
-    }
   } catch (erro) {
+    gravou = false;
     console.warn("inicializacao: falha ao mudar a entrada do sistema:", erro);
-    let atual = false;
-    try {
-      const s = lerSnapshot();
-      atual = s.existe && s.caminhoConfere && s.habilitado;
-    } catch {
-      atual = await carregarInicializacao();
-    }
+  }
+  let efetivo = lerEfetivo();
+  if (efetivo === null) {
     return {
       disponivel: true,
       motivo: null,
-      ativo: atual,
+      ativo: await carregarInicializacao(),
       erro: MENSAGEM_ERRO_INICIALIZACAO,
     };
   }
-  await salvarTolerante(ativo);
-  return { disponivel: true, motivo: null, ativo };
+  if (efetivo === ativo) return aplicarResultado(efetivo, false);
+  console.warn("inicializacao: a releitura do sistema não bate com o pedido");
+  if (ativo && gravou) {
+    // Gravou mas não confirma: desfaz para não deixar o Windows em desacordo.
+    try {
+      gravarNoSistema(false);
+    } catch (erro) {
+      console.warn("inicializacao: falha ao reverter a entrada:", erro);
+    }
+    efetivo = lerEfetivo() ?? efetivo;
+  }
+  return aplicarResultado(efetivo, true);
 }
-
 /**
  * Reconciliação do boot: repara o registro quando a escolha é "ligada" mas a
  * entrada sumiu ou aponta para outro caminho. Nunca lança.

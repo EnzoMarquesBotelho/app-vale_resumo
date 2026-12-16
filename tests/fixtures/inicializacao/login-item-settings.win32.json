@@ -1,0 +1,14 @@
+{
+  "launchItems": [
+    {
+      "name": "Desenrola",
+      "path": "C:\\Dev\\release\\win-unpacked\\Desenrola.exe",
+      "args": [],
+      "scope": "user",
+      "enabled": true
+    }
+  ],
+  "executableWillLaunchAtLogin": true,
+  "openAtLogin": false,
+  "wasOpenedAtLogin": false
+}
