@@ -3,8 +3,11 @@ import { app, BrowserWindow } from "electron";
 import { registerIpcHandlers } from "./ipc/index.js";
 import { ehInicioPeloSistema } from "@shared/inicializacao";
 import { migrarCadernos } from "./services/storage.js";
+import { iniciarInstanciaUnica } from "./services/instanciaUnica.js";
 
 const isDev = !app.isPackaged;
+
+let mainWindow: BrowserWindow | null = null;
 
 function createWindow(): void {
   const window = new BrowserWindow({
@@ -23,6 +26,11 @@ function createWindow(): void {
       nodeIntegration: false,
       sandbox: true,
     },
+  });
+
+  mainWindow = window;
+  window.on("closed", () => {
+    if (mainWindow === window) mainWindow = null;
   });
 
   window.on("ready-to-show", () => {
@@ -44,33 +52,39 @@ function createWindow(): void {
   }
 }
 
-app.whenReady().then(async () => {
-  // Migra documentos legados para o modelo de cadernos ANTES de registrar os
-  // handlers de IPC e abrir a janela. É best-effort e nunca lança, então não
-  // impede o app de abrir.
-  await migrarCadernos();
-  registerIpcHandlers();
-  createWindow();
+// Instância única: a segunda instância encerra aqui, antes de qualquer serviço,
+// IPC ou janela (a trava só é pedida no app empacotado).
+if (
+  iniciarInstanciaUnica({ obterJanela: () => mainWindow, criarJanela: createWindow })
+) {
+  app.whenReady().then(async () => {
+    // Migra documentos legados para o modelo de cadernos ANTES de registrar os
+    // handlers de IPC e abrir a janela. É best-effort e nunca lança, então não
+    // impede o app de abrir.
+    await migrarCadernos();
+    registerIpcHandlers();
+    createWindow();
 
-  // Checagem silenciosa do boot (FR1/FR7). Import preguiçoso (coerente com o
-  // wiring do updater em ipc/index.ts); no-op em dev e silencioso em erro de
-  // rede. Best-effort: não bloqueia a abertura da janela.
-  void import("./services/updater.js").then((svc) => svc.verificarNoBoot());
-  // Repara a entrada de inicialização do Windows se a escolha for "ligada".
-  // Nunca lança nem bloqueia a abertura da janela.
-  void import("./services/inicializacao.js")
-    .then((svc) => svc.reconciliarNoBoot())
-    .catch((erro) => console.warn("inicializacao: falha no boot:", erro));
+    // Checagem silenciosa do boot (FR1/FR7). Import preguiçoso (coerente com o
+    // wiring do updater em ipc/index.ts); no-op em dev e silencioso em erro de
+    // rede. Best-effort: não bloqueia a abertura da janela.
+    void import("./services/updater.js").then((svc) => svc.verificarNoBoot());
+    // Repara a entrada de inicialização do Windows se a escolha for "ligada".
+    // Nunca lança nem bloqueia a abertura da janela.
+    void import("./services/inicializacao.js")
+      .then((svc) => svc.reconciliarNoBoot())
+      .catch((erro) => console.warn("inicializacao: falha no boot:", erro));
 
-  app.on("activate", () => {
-    if (BrowserWindow.getAllWindows().length === 0) {
-      createWindow();
+    app.on("activate", () => {
+      if (BrowserWindow.getAllWindows().length === 0) {
+        createWindow();
+      }
+    });
+  });
+
+  app.on("window-all-closed", () => {
+    if (process.platform !== "darwin") {
+      app.quit();
     }
   });
-});
-
-app.on("window-all-closed", () => {
-  if (process.platform !== "darwin") {
-    app.quit();
-  }
-});
+}
